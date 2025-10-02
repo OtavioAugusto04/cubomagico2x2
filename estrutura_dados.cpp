@@ -152,3 +152,41 @@ int PilhaDFS::getLimite() const
 {
     return limite_profundidade;
 }
+
+// Implementação da FilaPrioridadeAStar
+void FilaPrioridadeAStar::adicionar(const Estado &estado)
+{
+    // g(n) é o custo do caminho até agora (número de movimentos)
+    int custo_g = estado.getCaminho().size();
+    
+    // h(n) é a estimativa heurística até o objetivo
+    int custo_h = FuncaoAvaliadora::calcularHeuristica(estado);
+
+    // f(n) = g(n) + h(n)
+    int custo_f = custo_g + custo_h;
+
+    fila_prioridade.push({estado, custo_f});
+}
+
+Estado FilaPrioridadeAStar::remover()
+{
+    if (fila_prioridade.empty())
+    {
+        throw std::runtime_error("Estrutura vazia");
+    }
+    Estado estado = fila_prioridade.top().estado;
+    fila_prioridade.pop();
+    return estado;
+}
+
+bool FilaPrioridadeAStar::vazia() const
+{
+    return fila_prioridade.empty();
+}
+
+void FilaPrioridadeAStar::limpar()
+{
+    // Cria uma nova fila vazia para limpar a atual
+    std::priority_queue<EstadoComCusto, std::vector<EstadoComCusto>, std::greater<EstadoComCusto>> fila_vazia;
+    fila_prioridade.swap(fila_vazia);
+}

@@ -4,6 +4,7 @@
 #include "funcao_avaliadora.h"
 #include "busca_dfs_iterativa.h"
 #include "busca_bfs.h" // NOVO INCLUDE
+#include "busca_astar.h" // A* INCLUIDO
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -25,7 +26,7 @@ void Jogo::iniciar()
     Interface::limparTela();
     std::cout << "Bem-vindo ao Simulador de Cubo Magico 2x2x2!" << std::endl;
     std::cout << "Estado, Funcao Sucessora e Funcao Avaliadora implementados." << std::endl;
-    std::cout << "Agora com IA: Busca em Profundidade Limitada (Iterativa) e BFS!" << std::endl;
+    std::cout << "Agora com IA: Busca em Profundidade Limitada (Iterativa), BFS e A*!" << std::endl; // MENSAGEM ATUALIZADA
 
     while (rodando)
     {
@@ -89,8 +90,10 @@ void Jogo::modoIA()
     case 2:
         resolverComBFS();
         break;
-    case 3:
-        // Voltar ao menu principal
+    case 3: // OPÇÃO 3 CHAMA O NOVO MÉTODO
+        resolverComAStar();
+        break;
+    case 4:
         break;
     default:
         std::cout << "Opcao invalida!" << std::endl;
@@ -101,6 +104,54 @@ void Jogo::modoIA()
     }
 }
 
+// Implementação da nova função para a Busca A*
+void Jogo::resolverComAStar()
+{
+    Interface::limparTela();
+
+    // Verificar se ja esta resolvido
+    if (FuncaoAvaliadora::ehEstadoFinal(estado_atual))
+    {
+        std::cout << "O cubo ja esta resolvido!" << std::endl;
+        std::cout << "Pressione Enter para continuar...";
+        std::cin.ignore();
+        std::cin.get();
+        return;
+    }
+
+    std::cout << "Iniciando Busca A* (A-Star)..." << std::endl;
+    Interface::mostrarCubo(estado_atual);
+
+    // Criar e executar A*
+    BuscaAStar resolvedorAStar;
+
+    std::cout << "\nIniciando busca..." << std::endl;
+    Estado estado_resolvido;
+    bool sucesso = resolvedorAStar.buscarComRetorno(estado_atual, estado_resolvido);
+
+    if (sucesso)
+    {
+        // Aplicar a solucao ao estado atual do jogo
+        estado_atual = estado_resolvido;
+        std::cout << "\nCubo resolvido! O estado atual foi atualizado com a solucao." << std::endl;
+        
+        // Exibir o caminho da solução encontrado pelo A*
+        Interface::mostrarSolucao(estado_atual); 
+    }
+    else
+    {
+        std::cout << "\nNao foi possivel encontrar solucao com a Busca A*." << std::endl;
+        std::cout << "Total de estados visitados: " << resolvedorAStar.getTotalEstadosVisitados() << std::endl;
+    }
+
+    std::cout << "\nPressione Enter para voltar ao menu...";
+    std::cin.ignore();
+    std::cin.get();
+}
+
+
+// O restante do código da classe Jogo (Jogo::resolverComDFS, Jogo::resolverComBFS, etc.)
+// ... (mantenha o restante do código original)
 void Jogo::resolverComDFS()
 {
     Interface::limparTela();
@@ -316,6 +367,8 @@ void Jogo::mostrarAjuda()
     std::cout << "> Embaralhamento automatico e manual" << std::endl;
     std::cout << "> Deteccao automatica de cubo resolvido" << std::endl;
     std::cout << "> IA: Busca em Profundidade Limitada (Iterativa)" << std::endl;
+    std::cout << "> IA: Busca em Largura (BFS)" << std::endl; // ADICIONADO
+    std::cout << "> IA: Busca A* (A-Star)" << std::endl; // ADICIONADO
     std::cout << "\nPressione Enter para continuar...";
     std::cin.ignore();
     std::cin.get();

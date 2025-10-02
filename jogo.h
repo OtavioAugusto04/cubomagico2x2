@@ -5,7 +5,8 @@
 #include "motor_busca.h"
 #include "interface.h"
 #include "busca_dfs_iterativa.h"
-#include "busca_bfs.h" // NOVO INCLUDE
+#include "busca_bfs.h" 
+#include "busca_astar.h" // ADICIONADO: O cabeçalho da Busca A*
 #include <memory>
 
 class Jogo
@@ -23,8 +24,12 @@ private:
     void inicializarJogo();
     void modoJogadorHumano();
     void modoIA();
+    
+    // Métodos de resolução (IA)
     void resolverComDFS();
     void resolverComBFS();
+    void resolverComAStar(); // ADICIONADO: A declaração do novo método
+
     void embaralharCubo();
     void resetarCubo();
     void verEmbaralhamento();

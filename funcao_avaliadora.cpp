@@ -1,5 +1,5 @@
 #include "funcao_avaliadora.h"
-
+#include <cmath> // Para usar a função ceil()
 bool FuncaoAvaliadora::ehEstadoFinal(const Estado &estado)
 {
     std::vector<int> cubo = estado.getCubo();
@@ -28,19 +28,30 @@ bool FuncaoAvaliadora::faceResolvida(const std::vector<int> &cubo, int face)
     return true;
 }
 
+// HEURÍSTICA APRIMORADA PARA A*
 int FuncaoAvaliadora::calcularHeuristica(const Estado &estado)
 {
-    // Implementacao futura para A*
+    // Heurística baseada no número de adesivos fora do lugar.
+    // Um único movimento pode, no máximo, corrigir a posição de 8 adesivos (que não estão na face que gira).
+    // Dividir o total de adesivos errados por 8 nos dá uma estimativa admissível do número de movimentos restantes.
     std::vector<int> cubo = estado.getCubo();
-    int pecas_fora_lugar = 0;
+    int adesivos_fora_do_lugar = 0;
 
-    for (int face = 0; face < 6; face++)
+    // Para cada uma das 24 posições de adesivo...
+    for (int i = 0; i < 24; ++i)
     {
-        if (!faceResolvida(cubo, face))
+        // A cor correta para a posição 'i' é determinada pela sua face.
+        // Posições 0-3  devem ter cor 0 (Front)
+        // Posições 4-7  devem ter cor 1 (Back)
+        // ... e assim por diante.
+        int cor_correta = i / 4;
+
+        if (cubo[i] != cor_correta)
         {
-            pecas_fora_lugar++;
+            adesivos_fora_do_lugar++;
         }
     }
 
-    return pecas_fora_lugar;
+    // Usamos ceil() para arredondar para cima, garantindo um inteiro e mantendo a admissibilidade.
+    return static_cast<int>(ceil(adesivos_fora_do_lugar / 8.0));
 }

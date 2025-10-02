@@ -57,24 +57,24 @@ std::string Interface::corParaNome(int cor)
 
 void Interface::mostrarCuboDesenrolado(const std::vector<int> &cubo)
 {
-    std::cout << "\n    +---+    " << std::endl;
-    std::cout << "    |" << corParaChar(cubo[16]) << " " << corParaChar(cubo[17]) << "| CIMA " << std::endl;
-    std::cout << "    +---+    " << std::endl;
-    std::cout << "    |" << corParaChar(cubo[18]) << " " << corParaChar(cubo[19]) << "|    " << std::endl;
+    std::cout << "\n     +---+     " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[16]) << " " << corParaChar(cubo[17]) << "| CIMA " << std::endl;
+    std::cout << "     +---+     " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[18]) << " " << corParaChar(cubo[19]) << "|     " << std::endl;
     std::cout << "+---+---+---+" << std::endl;
     std::cout << "|" << corParaChar(cubo[12]) << " " << corParaChar(cubo[13]) << "|" << corParaChar(cubo[0]) << " " << corParaChar(cubo[1]) << "|" << corParaChar(cubo[8]) << " " << corParaChar(cubo[9]) << "|" << std::endl;
     std::cout << "+---+---+---+" << std::endl;
     std::cout << "|" << corParaChar(cubo[14]) << " " << corParaChar(cubo[15]) << "|" << corParaChar(cubo[2]) << " " << corParaChar(cubo[3]) << "|" << corParaChar(cubo[10]) << " " << corParaChar(cubo[11]) << "|" << std::endl;
     std::cout << "+---+---+---+" << std::endl;
-    std::cout << "    |" << corParaChar(cubo[20]) << " " << corParaChar(cubo[21]) << "|    " << std::endl;
-    std::cout << "    +---+    " << std::endl;
-    std::cout << "    |" << corParaChar(cubo[22]) << " " << corParaChar(cubo[23]) << "|BAIXO" << std::endl;
-    std::cout << "    +---+    " << std::endl;
-    std::cout << "    +---+    " << std::endl;
-    std::cout << "    |" << corParaChar(cubo[4]) << " " << corParaChar(cubo[5]) << "|TRAS" << std::endl;
-    std::cout << "    +---+    " << std::endl;
-    std::cout << "    |" << corParaChar(cubo[6]) << " " << corParaChar(cubo[7]) << "|    " << std::endl;
-    std::cout << "    +---+    " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[20]) << " " << corParaChar(cubo[21]) << "|     " << std::endl;
+    std::cout << "     +---+     " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[22]) << " " << corParaChar(cubo[23]) << "|BAIXO" << std::endl;
+    std::cout << "     +---+     " << std::endl;
+    std::cout << "     +---+     " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[4]) << " " << corParaChar(cubo[5]) << "|TRAS" << std::endl;
+    std::cout << "     +---+     " << std::endl;
+    std::cout << "     |" << corParaChar(cubo[6]) << " " << corParaChar(cubo[7]) << "|     " << std::endl;
+    std::cout << "     +---+     " << std::endl;
 
     std::cout << "\nESQ  FRENTE  DIR" << std::endl;
 }
@@ -134,7 +134,9 @@ void Interface::mostrarMenuIA()
     std::cout << "\n=== RESOLVER COM IA ===" << std::endl;
     std::cout << "1. Busca em Profundidade Limitada (Iterativa)" << std::endl;
     std::cout << "2. Busca em Largura (BFS)" << std::endl;
-    std::cout << "3. Voltar ao menu principal" << std::endl;
+    // ADICIONADO: Nova opção para a Busca A*
+    std::cout << "3. Busca A* (A-Star)" << std::endl; 
+    std::cout << "4. Voltar ao menu principal" << std::endl; // A opção de voltar mudou para 4
     std::cout << "Escolha o algoritmo: ";
 }
 
@@ -166,12 +168,16 @@ void Interface::mostrarComandos()
     std::cout << "- Metrica de eficiencia: quanto menor, melhor o algoritmo" << std::endl;
     std::cout << "\n*** IA DISPONIVEL: ***" << std::endl;
     std::cout << "- Busca em Profundidade Limitada (Iterativa)" << std::endl;
-    std::cout << "  * Tenta profundidades 0, 1, 2, 3... ate encontrar solucao" << std::endl;
-    std::cout << "  * Usa pilha (DFS) com limite de profundidade crescente" << std::endl;
+    std::cout << "   * Tenta profundidades 0, 1, 2, 3... ate encontrar solucao" << std::endl;
+    std::cout << "   * Usa pilha (DFS) com limite de profundidade crescente" << std::endl;
     std::cout << "- Busca em Largura (BFS) OTIMIZADA" << std::endl;
-    std::cout << "  * Explora estados por niveis de profundidade" << std::endl;
-    std::cout << "  * Usa fila (FIFO) para garantir solucao otima" << std::endl;
-    std::cout << "  * LIMITE DE 8 MOVIMENTOS para evitar crash de memoria" << std::endl;
+    std::cout << "   * Explora estados por niveis de profundidade" << std::endl;
+    std::cout << "   * Usa fila (FIFO) para garantir solucao otima" << std::endl;
+    std::cout << "   * LIMITE DE 8 MOVIMENTOS para evitar crash de memoria" << std::endl;
+    // ADICIONADO: Descrição do algoritmo A*
+    std::cout << "- Busca A* (A-Star)" << std::endl; 
+    std::cout << "   * Algoritmo de busca informada, usa heurística (Funcao Avaliadora)" << std::endl;
+    std::cout << "   * Tende a encontrar a solução ótima de forma mais rápida" << std::endl;
 }
 
 void Interface::mostrarSolucao(const Estado &estado_final)

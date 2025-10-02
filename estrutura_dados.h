@@ -2,8 +2,11 @@
 #define ESTRUTURA_DADOS_H
 
 #include "estado.h"
+#include "funcao_avaliadora.h" // Incluir para usar a heurística
 #include <queue>
 #include <stack>
+#include <vector>
+#include <functional> // Para std::greater
 
 // Interface abstrata para estruturas de dados
 class EstruturaAbstrata
@@ -76,4 +79,30 @@ public:
     int getLimite() const;
 };
 
+// Para Busca A* (A-Star)
+class FilaPrioridadeAStar : public EstruturaAbstrata
+{
+private:
+    // Estrutura para encapsular o estado e seu custo f(n)
+    struct EstadoComCusto
+    {
+        Estado estado;
+        int custo_f;
+
+        // Sobrecarga do operador '>' para que a fila de prioridade (max-heap) se comporte como uma min-heap.
+        bool operator>(const EstadoComCusto& outro) const
+        {
+            return custo_f > outro.custo_f;
+        }
+    };
+    
+    // Fila de prioridade que ordena pelo menor custo_f.
+    std::priority_queue<EstadoComCusto, std::vector<EstadoComCusto>, std::greater<EstadoComCusto>> fila_prioridade;
+
+public:
+    void adicionar(const Estado &estado) override;
+    Estado remover() override;
+    bool vazia() const override;
+    void limpar() override;
+};
 #endif
